@@ -1,19 +1,17 @@
-import Header from './header.jsx'
+import Header from './Header.jsx'
 import Footer from './Footer.jsx'
 import Home from './Home.jsx'
-import Projects from './projects.jsx'
+import Projects from './Projects.jsx'
 import ContactMe from './ContactMe.jsx'
 
-
 function App() {
-  
   return (
     <>
-    <Header/>
-    <Home/>
-    <Projects/>
-    <ContactMe/>
-    <Footer/>    
+      <Header/>
+      <section id="whoiam"><Home/></section>
+      <section id="myprojects"><Projects/></section>
+      <section id="contact"><ContactMe/></section>
+      <Footer/>
     </>
   );
 }

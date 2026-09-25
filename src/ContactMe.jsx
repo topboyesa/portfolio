@@ -5,8 +5,8 @@ function ContactMe() {
       <p>
             Phone: 0705683647/ +254705683647 <br />
             Email: emmanueljonyango@gmail.com <br />
-            LinkedIn: <a href="https://www.linkedin.com/in/emmanuel-onyango-1b0b3a1b6/">https://www.linkedin.com/in/emmanuel-onyango-1b0b3a1b6</a> <br />
-            GitHub: <a href="https://github.com/emmanuelonyango">https://github.com/emmanuelonyango</a> <br />
+            LinkedIn: <a href="https://www.linkedin.com/in/Emmanuel-Onyango-great-dev/">https://www.linkedin.com/in/Emmanuel-Onyango-great-dev</a> <br />
+            GitHub: <a href="https://github.com/topboyesa">https://github.com/topboyesa</a> <br />
             Location: Nairobi, Kenya    <br />
       </p>
     </div>
