@@ -3,279 +3,519 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Onyango Emmanuel J.</title>
-  <meta name="description" content="Fullstack software developer and founder. PHP, JavaScript, HTML, CSS.">
+  <title>Emmanuel J. Onyango — Fullstack Developer, Kenya</title>
+  <meta name="description" content="Fullstack developer in Kenya. I design and build web products for churches, businesses and creators — PHP, MySQL, JavaScript and M-Pesa payments.">
+  <link rel="canonical" href="https://topboyesa.github.io/portfolio/">
+  <meta name="theme-color" content="#F3F0E8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D0C12" media="(prefers-color-scheme: dark)">
+
+  <!-- Link previews (WhatsApp, LinkedIn, X, Slack) -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Onyango Emmanuel J.">
-  <meta property="og:description" content="Fullstack software developer and founder. PHP, JavaScript, HTML, CSS.">
-  <style>
-    :root { --bg: #ffffff; --fg: #000000; }
-    :root[data-theme="dark"] { --bg: #000000; --fg: #ffffff; }
+  <meta property="og:site_name" content="Emmanuel J. Onyango">
+  <meta property="og:url" content="https://topboyesa.github.io/portfolio/">
+  <meta property="og:title" content="Emmanuel J. Onyango — Fullstack Developer">
+  <meta property="og:description" content="Web products for Kenyan churches, businesses and creators — from the first sketch to M-Pesa checkout.">
+  <meta property="og:image" content="https://topboyesa.github.io/portfolio/assets/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Emmanuel J. Onyango, fullstack developer in Kenya, on a skateboard">
+  <meta name="twitter:card" content="summary_large_image">
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--fg);
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.6;
-      text-align: center;
-    }
-    header, main, footer {
-      max-width: 700px;
-      margin: 0 auto;
-      padding: 0 16px;
-    }
-    header { position: relative; padding-top: 24px; }
-    h1 { margin: 0; font-size: 2rem; }
-    h2 { margin: 0 0 8px; font-size: 1.4rem; }
-    h3 { margin: 16px 0 4px; font-size: 1.1rem; }
-    p { margin: 4px 0; }
-    section { padding: 24px 0; border-top: 1px solid var(--fg); }
-    a { color: var(--fg); }
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
 
-    #theme {
-      position: absolute;
-      top: 24px;
-      right: 16px;
-      display: flex;
-      background: none;
-      color: var(--fg);
-      border: 0;
-      padding: 6px;
-      line-height: 0;
-      cursor: pointer;
-    }
-    #theme svg {
-      width: 24px;
-      height: 24px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-    #theme .moon { display: none; }
-    :root[data-theme="light"] #theme .sun { display: none; }
-    :root[data-theme="light"] #theme .moon { display: block; }
-    #theme:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
-    nav { margin: 12px 0 24px; }
-    .avatar {
-      display: block;
-      width: 160px;
-      max-width: 60%;
-      aspect-ratio: 1 / 1;
-      margin: 0 auto 24px;
-      border-radius: 50%;
-      border: 2px solid var(--fg);
-      object-fit: cover;
-      object-position: center top;
-    }
-    nav a { margin: 0 8px; display: inline-block; }
-    ul { list-style: none; margin: 4px 0; padding: 0; }
-    footer { padding-top: 24px; padding-bottom: 40px; border-top: 1px solid var(--fg); }
-
-    /* project preview cards */
-    .preview {
-      display: block;
-      max-width: 360px;
-      margin: 12px auto 0;
-      border: 1px solid var(--fg);
-      text-decoration: none;
-      text-align: left;
-    }
-    .preview .shot {
-      aspect-ratio: 16 / 10;
-      background: var(--bg);
-      border-bottom: 1px solid var(--fg);
-      overflow: hidden;
-    }
-    .preview img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top;
-    }
-    .preview .text { padding: 10px 12px; }
-    .preview strong { display: block; font-size: 1rem; }
-    .preview .desc { display: block; font-size: .9rem; }
-    .preview .host { display: block; font-size: .8rem; opacity: .7; margin-top: 2px; }
-    .preview:hover, .preview:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
-
-    /* two project cards side by side, stacked on narrow screens */
-    .pair {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      margin-top: 12px;
-    }
-    .pair .preview { max-width: none; margin: 0; }
-    @media (max-width: 600px) {
-      .pair { grid-template-columns: minmax(0, 1fr); }
-    }
-
-    @media (max-width: 520px) {
-      h1 { font-size: 1.5rem; margin-top: 40px; }
-      #theme { right: 16px; }
-    }
-  </style>
   <script>
+    /* Pick the theme before first paint so there's no flash: saved choice, else the OS setting. */
     (function () {
-      var t = null;
-      try { t = localStorage.getItem("theme"); } catch (e) {}
-      if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      document.documentElement.setAttribute("data-theme", t);
+      var root = document.documentElement;
+      root.classList.add('js');
+      var theme = null;
+      try { theme = localStorage.getItem('theme'); } catch (e) {}
+      if (theme !== 'dark' && theme !== 'light') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      root.setAttribute('data-theme', theme);
     })();
+  </script>
+  <script src="assets/js/site.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Emmanuel J. Onyango",
+    "jobTitle": "Fullstack Developer",
+    "url": "https://topboyesa.github.io/portfolio/",
+    "email": "mailto:emmanueljonyango@gmail.com",
+    "address": { "@type": "PostalAddress", "addressCountry": "KE" },
+    "knowsAbout": ["PHP", "MySQL", "JavaScript", "M-Pesa Daraja API"],
+    "sameAs": [
+      "https://github.com/topboyesa",
+      "https://www.linkedin.com/in/emmanuel-onyango-great-dev/"
+    ]
+  }
   </script>
 </head>
 <body>
-  <header id="home">
-    <button id="theme" type="button" aria-label="Toggle dark or light mode" title="Toggle dark or light mode">
-      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="12" r="5"></circle>
-        <line x1="12" y1="1" x2="12" y2="3"></line>
-        <line x1="12" y1="21" x2="12" y2="23"></line>
-        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-        <line x1="1" y1="12" x2="3" y2="12"></line>
-        <line x1="21" y1="12" x2="23" y2="12"></line>
-        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-      </svg>
-      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-      </svg>
-    </button>
-    <h1>Onyango Emmanuel J.</h1>
-    <nav aria-label="Main menu">
-      <a href="#home">Home</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#internships">Internships</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <img class="avatar" src="skate.png" alt="Onyango Emmanuel J. on a skateboard">
+  <!-- Icon set, referenced below with <use href="#i-…"> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow-diag" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+    <symbol id="i-paper" viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4v-7h16v7h-2"/><path d="M6 14h12v7H6z"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 0l2.6 8.4L23 6l-6.4 6L23 18l-8.4-2.4L12 24l-2.6-8.4L1 18l6.4-6L1 6l8.4 2.4z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#top">
+        <span class="brand__mark" aria-hidden="true">EJO</span>
+        <span class="brand__name">Emmanuel J. Onyango</span>
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#process">Process</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <span class="status-pill"><span class="status-pill__dot" aria-hidden="true"></span>Open to roles + freelance</span>
+        <button class="icon-btn theme-toggle js-theme-toggle" type="button" aria-label="Switch colour theme">
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle js-menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <main>
-    <section id="skills" style="border-top: 0; padding-top: 0;">
-      <h2>Skills</h2>
-      <p><strong>Fullstack Software Developer</strong></p>
-      <p>I am a founder</p>
-      <p><strong>Favorite stack:</strong> PHP, JavaScript, HTML, CSS</p>
+  <main id="main">
 
-      <h3>Familiar Stacks</h3>
-      <ul>
-        <li>PHP (Laravel, PDO)</li>
-        <li>Java (Spring Boot)</li>
-        <li>Python (FastAPI / Django)</li>
-        <li>HTML, CSS</li>
-        <li>JavaScript (React.js &amp; Node.js)</li>
-        <li>Databases: MySQL, PostgreSQL</li>
-      </ul>
-      <p>I can work in any web language.</p>
-      <p>I understand web projects from idea inception to deployment.</p>
+    <!-- ============ Hero ============ -->
+    <section class="hero container" id="top">
+      <p class="eyebrow hero__eyebrow">[ Fullstack developer · Kenya · <span data-clock>EAT, UTC+3</span> ]</p>
+
+      <h1 class="hero__name">
+        <span class="sr-only">Emmanuel Onyango</span>
+        <span class="hero__line" aria-hidden="true"><span class="ch" style="--i:0">E</span><span class="ch" style="--i:1">M</span><span class="ch" style="--i:2">M</span><span class="ch" style="--i:3">A</span><span class="ch" style="--i:4">N</span><span class="ch" style="--i:5">U</span><span class="ch" style="--i:6">E</span><span class="ch" style="--i:7">L</span></span>
+        <span class="hero__line hero__line--indent" aria-hidden="true"><span class="ch" style="--i:8">O</span><span class="ch" style="--i:9">N</span><span class="ch" style="--i:10">Y</span><span class="ch" style="--i:11">A</span><span class="ch" style="--i:12">N</span><span class="ch" style="--i:13">G</span><span class="ch" style="--i:14">O</span></span>
+      </h1>
+
+      <div class="hero__art">
+        <span class="hero__disc" aria-hidden="true"></span>
+        <img class="hero__img" src="assets/img/skater-cutout.webp" width="443" height="677" alt="Emmanuel skateboarding in a purple No Days Off sweatshirt" fetchpriority="high">
+        <span class="sticker hero__sticker" aria-hidden="true">No days off</span>
+      </div>
+
+      <p class="hero__lead">I design and build web products for Kenyan churches, businesses and creators — <em class="serif">from the first sketch</em> to M-Pesa checkout.</p>
+
+      <div class="hero__ctas">
+        <a class="btn btn--solid" href="#work">See selected work <svg class="icon i-down" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+        <!-- CV: save it as cv.pdf next to this file, then swap the link below for:
+             <a class="btn btn--outline" href="cv.pdf" download>Download CV <svg class="icon i-diag" aria-hidden="true"><use href="#i-arrow-diag"/></svg></a> -->
+        <a class="btn btn--outline" href="#contact">Get in touch <svg class="icon i-diag" aria-hidden="true"><use href="#i-arrow-diag"/></svg></a>
+      </div>
+
+      <dl class="stats">
+        <div><dt>Projects built</dt><dd>04</dd></div>
+        <div><dt>Products founded</dt><dd>02</dd></div>
+        <div><dt>In IT since</dt><dd>2023</dd></div>
+      </dl>
     </section>
 
-    <section id="experience">
-      <h2>Experience</h2>
-      <h3>Freelance / Consulting</h3>
-      <p>Highway Evangelistic Ministries (June 2026 &ndash; Dec 2026)</p>
-      <a class="preview" href="https://topboyesa.github.io/bmc/" target="_blank" rel="noopener">
-        <div class="shot"><img src="previews/highway.png" data-fallback="https://s0.wp.com/mshots/v1/https%3A%2F%2Ftopboyesa.github.io%2Fbmc%2F?w=800&amp;h=500" alt="Preview of the Highway Evangelistic Ministries website" loading="lazy"></div>
-        <div class="text">
-          <strong>Highway Evangelistic Ministries</strong>
-          <span class="desc">A Website built for the ministry of God-Highway Evangelistic Ministries.
-                             A continuos work where I am tasked with leading the direction of the project,
-                            reviewing, improving, and maintenance in accordance with the changing ministry needs.
-                            </span>
-          <span class="host">topboyesa.github.io/bmc</span>
-        </div>
-      </a>
-    </section>
+    <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee">
+      <div class="marquee__track">
+        <span class="marquee__item">PHP<svg><use href="#i-star"/></svg></span>
+        <span class="marquee__item">MySQL<svg><use href="#i-star"/></svg></span>
+        <span class="marquee__item">JavaScript<svg><use href="#i-star"/></svg></span>
+        <span class="marquee__item">M-Pesa Daraja<svg><use href="#i-star"/></svg></span>
+        <span class="marquee__item">KCB Buni<svg><use href="#i-star"/></svg></span>
+        <span class="marquee__item">HTML + CSS<svg><use href="#i-star"/></svg></span>
+        <span class="marquee__item">Laravel<svg><use href="#i-star"/></svg></span>
+        <span class="marquee__item">React<svg><use href="#i-star"/></svg></span>
+        <span class="marquee__item">Node.js<svg><use href="#i-star"/></svg></span>
+        <span class="marquee__item">No days off<svg><use href="#i-star"/></svg></span>
+        <span class="marquee__item">PHP<svg><use href="#i-star"/></svg></span>
+        <span class="marquee__item">MySQL<svg><use href="#i-star"/></svg></span>
+        <span class="marquee__item">JavaScript<svg><use href="#i-star"/></svg></span>
+        <span class="marquee__item">M-Pesa Daraja<svg><use href="#i-star"/></svg></span>
+        <span class="marquee__item">KCB Buni<svg><use href="#i-star"/></svg></span>
+        <span class="marquee__item">HTML + CSS<svg><use href="#i-star"/></svg></span>
+        <span class="marquee__item">Laravel<svg><use href="#i-star"/></svg></span>
+        <span class="marquee__item">React<svg><use href="#i-star"/></svg></span>
+        <span class="marquee__item">Node.js<svg><use href="#i-star"/></svg></span>
+        <span class="marquee__item">No days off<svg><use href="#i-star"/></svg></span>
+      </div>
+    </div>
+    </div>
 
-    <section id="projects">
-      <h2>Projects</h2>
-      <div class="pair">
-      <a class="preview" href="https://stagedoor.infinityfree.me/" target="_blank" rel="noopener">
-        <div class="shot"><img src="previews/stagedoor.png" data-fallback="https://s0.wp.com/mshots/v1/https%3A%2F%2Fstagedoor.infinityfree.me%2F?w=800&amp;h=500" alt="Preview of the StageDoor website" loading="lazy"></div>
-        <div class="text">
-          <strong>StageDoor</strong>
-          <span class="desc">A live events management platform for artists and event organisers. Pre-launch.
-                            It enables QR ticketing, payment guarantees by third party apps for performers/artists, 
-          </span>
-          <span class="host">stagedoor.infinityfree.me</span>
+    <!-- ============ Work ============ -->
+    <section class="section" id="work">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <p class="eyebrow">[ 01 ] Selected work</p>
+            <h2 class="display">Work that <em class="serif">ships.</em></h2>
+          </div>
+          <p class="section-head__aside">Client work and products of my own. Each one says what I built, the stack, and where to see it.</p>
+        </header>
+
+        <article class="feature lift reveal">
+          <div class="feature__body">
+            <ul class="tags">
+              <li class="tag tag--white">Client · Freelance</li>
+              <li class="tag">Jun 2026 — Now</li>
+              <li class="tag">Lead developer</li>
+            </ul>
+            <h3 class="display feature__title">Bumala Miracle Centre</h3>
+            <p class="feature__sub">Highway Evangelistic Ministries · Church platform</p>
+            <p class="feature__desc">A church website the pastor's team runs themselves, with M-Pesa giving built in. I lead it end to end: direction, build, reviews and changes as the ministry grows.</p>
+            <ul class="checks">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>M-Pesa STK Push via Daraja, with mock, sandbox and live modes</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Three admin roles — pastor, editor, treasurer</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Edit-in-place photos, ministries and projects</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Giving dashboards, CSV exports and an activity log</span></li>
+            </ul>
+            <ul class="stack" aria-label="Built with">
+              <li>PHP</li><li>MySQL</li><li>Vanilla JS</li><li>Daraja API</li>
+            </ul>
+            <div class="feature__links">
+              <a class="btn btn--sm btn--light" href="work/bumala-miracle-centre/">Read the case study <svg class="icon i-right" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+              <a class="btn btn--sm btn--ghost-light" href="https://github.com/topboyesa/bmc" target="_blank" rel="noopener">Code <svg class="icon i-diag" aria-hidden="true"><use href="#i-arrow-diag"/></svg></a>
+            </div>
+          </div>
+
+          <div class="feature__visual" aria-hidden="true">
+            <span class="ring" style="width:520px;height:520px;right:-170px;top:-130px"></span>
+            <span class="ring" style="width:340px;height:340px;right:-80px;top:-40px"></span>
+            <div class="phone">
+              <div class="phone__screen">
+                <div class="phone__notch"></div>
+                <div class="ui-label">Give · Bumala Miracle Centre</div>
+                <div class="phone__title">Sanctuary roof</div>
+                <div class="progress"><span style="width:64%"></span></div>
+                <div class="phone__small">64% of goal</div>
+                <div class="field"><small>Amount</small><b>KES 500</b></div>
+                <div class="field"><small>M-Pesa number</small><b>07•• ••• 214</b></div>
+                <div class="phone__button">Send M-Pesa prompt</div>
+                <div class="phone__hint">Check your phone and enter your PIN</div>
+              </div>
+            </div>
+            <div class="dash">
+              <div class="ui-label">Project giving</div>
+              <div class="donut-row">
+                <svg class="donut" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="38" stroke="rgba(13,12,18,.08)"/>
+                  <circle cx="50" cy="50" r="38" stroke="#6B3BFF" stroke-dasharray="124 239"/>
+                  <circle cx="50" cy="50" r="38" stroke="#C4F02A" stroke-dasharray="74 239" stroke-dashoffset="-124"/>
+                  <circle cx="50" cy="50" r="38" stroke="#0D0C12" stroke-dasharray="41 239" stroke-dashoffset="-198"/>
+                </svg>
+                <div class="legend">
+                  <span><i class="sw-violet"></i>Roof 52%</span>
+                  <span><i class="sw-volt"></i>Youth hall 31%</span>
+                  <span><i class="sw-ink"></i>Outreach 17%</span>
+                </div>
+              </div>
+            </div>
+            <span class="illus-note">Illustration · sample data</span>
+          </div>
+        </article>
+
+        <div class="project-grid">
+
+          <article class="project project--dark lift reveal">
+            <div class="project__visual" aria-hidden="true">
+              <span class="spot"></span>
+              <div class="ticket">
+                <div class="ticket__main">
+                  <div class="ticket__brand">StageDoor</div>
+                  <div>
+                    <div class="ticket__event">Live set · Sample artist</div>
+                    <div class="ticket__meta">Sat · 20:00 · Gate A</div>
+                  </div>
+                  <div class="ticket__meta"><svg class="icon"><use href="#i-check"/></svg>Performer pay secured</div>
+                </div>
+                <div class="ticket__stub">
+                  <svg class="qr" viewBox="0 0 17 17"><path d="M0 0h7v1h-7zM8 0h1v1h-1zM10 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM16 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM12 2h3v1h-3zM16 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM10 3h1v1h-1zM12 3h3v1h-3zM16 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM10 4h1v1h-1zM12 4h3v1h-3zM16 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM16 5h1v1h-1zM0 6h7v1h-7zM10 6h7v1h-7zM8 7h1v1h-1zM1 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM0 10h7v1h-7zM8 10h1v1h-1zM10 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM0 11h1v1h-1zM6 11h1v1h-1zM10 11h2v1h-2zM15 11h2v1h-2zM0 12h1v1h-1zM2 12h3v1h-3zM6 12h1v1h-1zM8 12h2v1h-2zM13 12h2v1h-2zM0 13h1v1h-1zM2 13h3v1h-3zM6 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM14 13h1v1h-1zM16 13h1v1h-1zM0 14h1v1h-1zM2 14h3v1h-3zM6 14h1v1h-1zM0 15h1v1h-1zM6 15h1v1h-1zM8 15h1v1h-1zM10 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM0 16h7v1h-7zM10 16h2v1h-2zM15 16h2v1h-2z"/></svg>
+                </div>
+                <span class="notch notch--top"></span>
+                <span class="notch notch--bottom"></span>
+              </div>
+            </div>
+            <div class="project__body">
+              <ul class="tags">
+                <li class="tag tag--volt">Founder</li>
+                <li class="tag">Pre-launch</li>
+              </ul>
+              <h3 class="display project__title">StageDoor</h3>
+              <p class="project__desc">A live-events platform for artists and organisers: QR ticketing, and payment guarantees so performers actually get paid.</p>
+              <ul class="stack" aria-label="Built with"><li>PHP</li><li>MySQL</li><li>QR tickets</li></ul>
+              <div class="project__links">
+                <a class="text-link" href="https://stagedoor.infinityfree.me/" target="_blank" rel="noopener">Visit site <svg class="icon i-diag" aria-hidden="true"><use href="#i-arrow-diag"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project project--volt lift reveal">
+            <div class="project__visual" aria-hidden="true">
+              <div class="post">
+                <div class="post__head"><span class="avatar">M</span><span class="post__site">mawazobase</span><span class="post__date">12 NOV</span></div>
+                <div class="post__title">Web development in the era of AI</div>
+                <div class="post__lines"><span></span><span></span><span></span></div>
+              </div>
+              <div class="bubble"><span class="bubble__label">Mawazo AI · online 24/7</span>Want the three key points from this post?</div>
+            </div>
+            <div class="project__body">
+              <ul class="tags">
+                <li class="tag tag--ink">Founder</li>
+                <li class="tag">Live</li>
+              </ul>
+              <h3 class="display project__title">Mawazobase</h3>
+              <p class="project__gloss">mawazo (Swahili) — thoughts, ideas</p>
+              <p class="project__desc">A Kenyan publishing platform for articles and thought pieces, with an AI assistant readers can talk to any time. Starting as a tech blog.</p>
+              <ul class="stack" aria-label="Built with"><li>PHP</li><li>MySQL</li><li>JavaScript</li><li>AI assistant</li></ul>
+              <div class="project__links">
+                <a class="text-link" href="https://ai-slop.infinityfree.me/" target="_blank" rel="noopener">Read it live <svg class="icon i-diag" aria-hidden="true"><use href="#i-arrow-diag"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project project--plain lift reveal">
+            <div class="project__visual shop" aria-hidden="true">
+              <div class="product product--a">
+                <div class="product__img"><svg class="icon"><use href="#i-paper"/></svg></div>
+                <span class="ui-label">Office supplies</span>
+                <div class="product__name">Ream Papers</div>
+                <div class="product__row"><span>KSh 700</span><span class="product__add">Add</span></div>
+              </div>
+              <div class="product product--b">
+                <div class="product__img"><svg class="icon"><use href="#i-printer"/></svg></div>
+                <span class="ui-label">Printing</span>
+                <div class="product__name">Printer Inks</div>
+                <div class="product__row"><span>KSh 2,500</span><span class="product__add">Add</span></div>
+              </div>
+              <div class="cart"><svg class="icon"><use href="#i-cart"/></svg>Cart · 2</div>
+              <div class="pay">Pay with KCB Buni</div>
+            </div>
+            <div class="project__body">
+              <ul class="tags">
+                <li class="tag tag--fg">Internship</li>
+                <li class="tag">2026</li>
+              </ul>
+              <h3 class="display project__title">Dalmiq Communications</h3>
+              <p class="project__desc">Website for an IT and print shop in Sega, Siaya: services, an online shop with cart, bookings, IT training courses and KCB Buni payments.</p>
+              <ul class="stack" aria-label="Built with"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>KCB Buni API</li></ul>
+              <div class="project__links">
+                <a class="text-link" href="https://topboyesa.github.io/DALMIQ-COMMUNICATIONS/" target="_blank" rel="noopener">Visit site <svg class="icon i-diag" aria-hidden="true"><use href="#i-arrow-diag"/></svg></a>
+                <a class="text-link" href="https://github.com/topboyesa/DALMIQ-COMMUNICATIONS" target="_blank" rel="noopener">Code <svg class="icon i-diag" aria-hidden="true"><use href="#i-arrow-diag"/></svg></a>
+              </div>
+            </div>
+          </article>
+
         </div>
-      </a>
-      <a class="preview" href="https://ai-slop.infinityfree.me/" target="_blank" rel="noopener">
-        <div class="shot"><img src="previews/ai-slop.png" data-fallback="https://s0.wp.com/mshots/v1/https%3A%2F%2Fai-slop.infinityfree.me%2F?w=800&amp;h=500" alt="Preview of the Mawazobase website" loading="lazy"></div>
-        <div class="text">
-          <strong>Mawazobase </strong>
-          <span class="desc">A Kenyan-based chatting app for publishing articles/thought pieces with a 24/7 AI assistant to interact with users.
-                              It brings together different people from different backgrounds to share their thoughts and ideas on various topics.
-                              It starts as a tech blog intended to evolve into more.
-            
-          </span>
-          <span class="host">ai-slop.infinityfree.me</span>
-        </div>
-      </a>
       </div>
     </section>
 
-    <section id="internships">
-      <h2>Internships</h2>
-      <h3>Juvin IT</h3>
-      <p>Office work, troubleshooting, network management (2023 &ndash; 2024)</p>
-      <h3>Dalmiq Communications</h3>
-      <p>Dalmiq Communications website (2026 holidays)</p>
-      <a class="preview" href="https://topboyesa.github.io/DALMIQ-COMMUNICATIONS/" target="_blank" rel="noopener">
-        <div class="shot"><img src="previews/dalmiq.png" data-fallback="https://s0.wp.com/mshots/v1/https%3A%2F%2Ftopboyesa.github.io%2FDALMIQ-COMMUNICATIONS%2F?w=800&amp;h=500" alt="Preview of the Dalmiq Communications website" loading="lazy"></div>
-        <div class="text">
-          <strong>Dalmiq Communications</strong>
-          <span class="desc">Business website I was tasked to develop for the business while interning at the place.
-                              It implements KCB Buni API for payment processing directly to the KCB bank account.
-                              It lists the services offered by the business and allows customers to make inquiries and bookings online.
-                              It doubles as an e-commerce application by allowing products to be listed and purchased online.
-                              It integrates an online education platform for IT training.
-          </span>
-          <span class="host">topboyesa.github.io/DALMIQ-COMMUNICATIONS</span>
-        </div>
-      </a>
+    <!-- ============ Process ============ -->
+    <section class="band" id="process">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <p class="eyebrow">[ 02 ] How I work</p>
+            <h2 class="display">Idea to <em class="serif accent">deployed.</em></h2>
+          </div>
+          <p class="section-head__aside">I take projects from the first conversation to a live URL, and keep them running after launch. The loop:</p>
+        </header>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step__num">01</span>
+            <h3 class="display step__title">Listen</h3>
+            <p>Start with the people who'll use it: a pastor, a treasurer, a promoter, a shop owner.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">02</span>
+            <h3 class="display step__title">Plan</h3>
+            <p>Map the flows, the roles and the data before a line of code.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">03</span>
+            <h3 class="display step__title">Build</h3>
+            <p>Plain PHP, MySQL and JavaScript that run on any ordinary host. No lock-in.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">04</span>
+            <h3 class="display step__title">Ship</h3>
+            <p>Deploy, then move payments from mock to sandbox to live, one safe step at a time.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">05</span>
+            <h3 class="display step__title">Maintain</h3>
+            <p>Keep reviewing and improving as needs change. The best sites are never finished.</p>
+          </li>
+        </ol>
+      </div>
     </section>
+
+    <!-- ============ Experience & toolbox ============ -->
+    <section class="section container split" id="experience">
+      <div class="split__main">
+        <p class="eyebrow">[ 03 ] Experience</p>
+        <h2 class="display display--md">Where I've <em class="serif">been.</em></h2>
+        <ol class="timeline">
+          <li class="reveal">
+            <span class="timeline__date">Jun 2026 — Now</span>
+            <div>
+              <h3 class="timeline__role">Lead developer · Freelance</h3>
+              <p class="timeline__org">Bumala Miracle Centre — Highway Evangelistic Ministries</p>
+              <p class="timeline__what">Direction, build, reviews and ongoing changes to the church platform and its M-Pesa giving.</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="timeline__date">Ongoing</span>
+            <div>
+              <h3 class="timeline__role">Founder</h3>
+              <p class="timeline__org">StageDoor · Mawazobase</p>
+              <p class="timeline__what">Two products of my own: a live-events platform and a publishing platform with an AI assistant.</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="timeline__date">2026</span>
+            <div>
+              <h3 class="timeline__role">Web developer · Intern</h3>
+              <p class="timeline__org">Dalmiq Communications, Sega</p>
+              <p class="timeline__what">Built the business site: shop, bookings, IT training and online payments.</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="timeline__date">2023 — 2024</span>
+            <div>
+              <h3 class="timeline__role">IT · Intern</h3>
+              <p class="timeline__org">Juvin IT</p>
+              <p class="timeline__what">Office IT support, troubleshooting and network management.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="split__side">
+        <p class="eyebrow">[ 04 ] Toolbox</p>
+        <h2 class="display display--md">Built <em class="serif">with.</em></h2>
+        <div class="toolbox">
+          <div>
+            <h3>Daily drivers</h3>
+            <ul class="chips">
+              <li class="chip chip--solid">PHP</li>
+              <li class="chip chip--solid">MySQL</li>
+              <li class="chip chip--solid">JavaScript</li>
+              <li class="chip chip--solid">HTML</li>
+              <li class="chip chip--solid">CSS</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Payments &amp; APIs</h3>
+            <ul class="chips">
+              <li class="chip chip--volt">M-Pesa Daraja · STK Push</li>
+              <li class="chip chip--volt">KCB Buni API</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Familiar with</h3>
+            <ul class="chips">
+              <li class="chip">Laravel</li>
+              <li class="chip">PDO</li>
+              <li class="chip">React</li>
+              <li class="chip">Node.js</li>
+              <li class="chip">Spring Boot</li>
+              <li class="chip">Django</li>
+              <li class="chip">FastAPI</li>
+              <li class="chip">PostgreSQL</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ About ============ -->
+    <section class="section container" id="about">
+      <p class="eyebrow">[ 05 ] Off the clock</p>
+      <div class="about">
+        <figure class="about__photo lift reveal">
+          <img src="assets/img/skate-photo.webp" width="480" height="616" alt="Emmanuel skateboarding on an open, tree-lined road" loading="lazy" decoding="async">
+          <figcaption>Off the keyboard, on a board.</figcaption>
+        </figure>
+        <div class="about__main">
+          <div class="about__intro reveal">
+            <p class="about__big">I'm Emmanuel, a fullstack developer in Kenya. I build with tools I understand inside out — <em class="serif">PHP, MySQL and JavaScript</em> — so every project runs on ordinary, affordable hosting and stays easy to fix.</p>
+            <p class="about__small">Off the keyboard I skate, and I write about building with AI on Mawazobase. Right now I'm getting StageDoor ready for launch.</p>
+          </div>
+          <div class="about__tiles">
+            <div class="tile tile--band reveal">
+              <div class="tile__label">Local time · Kenya</div>
+              <div class="clock"><span data-clock="time">UTC+3</span> <small>EAT</small></div>
+            </div>
+            <div class="tile tile--violet reveal">
+              <div class="tile__label">Printed on the sweatshirt</div>
+              <div class="tile__big">No days off.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Contact ============ -->
+    <section class="contact container" id="contact">
+      <p class="eyebrow">[ 06 ] Contact</p>
+      <h2 class="contact__title">Let's build something <em class="serif">people use.</em></h2>
+
+      <a class="badge" href="mailto:emmanueljonyango@gmail.com" aria-label="Email Emmanuel">
+        <svg class="badge__ring" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><path id="badge-circle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+          <text><textPath href="#badge-circle">OPEN TO WORK • FULLSTACK • KENYA • </textPath></text>
+        </svg>
+        <span class="badge__core"><span><svg class="icon" aria-hidden="true"><use href="#i-arrow-diag"/></svg></span></span>
+      </a>
+
+      <div class="contact__row">
+        <a class="contact__email" href="mailto:emmanueljonyango@gmail.com">emmanueljonyango@gmail.com</a>
+        <button class="copy-btn js-copy" type="button" data-copy="emmanueljonyango@gmail.com">
+          <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+          <span class="js-copy-label" aria-live="polite">Copy email</span>
+        </button>
+      </div>
+
+      <div class="socials">
+        <a class="pill-link" href="https://wa.me/254705683637" target="_blank" rel="noopener">WhatsApp · +254 705 683 637 <svg class="icon i-diag" aria-hidden="true"><use href="#i-arrow-diag"/></svg></a>
+        <a class="pill-link" href="https://github.com/topboyesa" target="_blank" rel="noopener">GitHub · @topboyesa <svg class="icon i-diag" aria-hidden="true"><use href="#i-arrow-diag"/></svg></a>
+        <a class="pill-link" href="https://www.linkedin.com/in/emmanuel-onyango-great-dev/" target="_blank" rel="noopener">LinkedIn <svg class="icon i-diag" aria-hidden="true"><use href="#i-arrow-diag"/></svg></a>
+      </div>
+    </section>
+
   </main>
 
-  <footer id="contact">
-    <h2>Contact</h2>
-    <p>Email: <a href="mailto:emmanueljonyango@gmail.com">emmanueljonyango@gmail.com</a></p>
-    <p>GitHub: <a href="https://github.com/topboyesa" target="_blank" rel="noopener">topboyesa</a></p>
-    <p>LinkedIn: <a href="https://www.linkedin.com/in/emmanuel-onyango-great-dev/" target="_blank" rel="noopener">emmanueljonyango</a></p>
-    <p>WhatsApp: <a href="https://wa.me/254705683637" target="_blank" rel="noopener">0705683637</a></p>
-    <p>Tel: <a href="tel:+254705683637">0705683637</a></p>    
+  <footer class="container">
+    <div class="site-footer">
+      <span>© <span data-year>2026</span> Emmanuel J. Onyango</span>
+      <span>Designed &amp; built in Kenya</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
   </footer>
-
-  <script>
-    document.getElementById("theme").addEventListener("click", function () {
-      var root = document.documentElement;
-      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      try { localStorage.setItem("theme", next); } catch (e) {}
-    });
-
-    // Preview images: use your own screenshot in /previews if present, otherwise a live screenshot.
-    document.querySelectorAll(".preview img").forEach(function (img) {
-      function fallback() {
-        if (img.dataset.fallback && !img.dataset.tried) {
-          img.dataset.tried = "1";
-          img.src = img.dataset.fallback;
-        } else {
-          img.hidden = true;
-        }
-      }
-      img.addEventListener("error", fallback);
-      if (img.complete && img.naturalWidth === 0) fallback();
-    });
-  </script>
 </body>
 </html>
